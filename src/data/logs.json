@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-04-05",
+    "category": "RELEASE",
+    "text": "ZipPeeker(application) released.",
+    "url": "https://github.com/domewo/ZipPeeker/releases/tag/v1.0.0",
+    "isNew": true
+  },
+  {
+    "date": "2026-03-25",
+    "category": "NEWS",
+    "text": "Completed my undergraduate program.",
+    "url": "https://x.com/domew0/status/2036819893249794184?s=46&t=vREbW2nHW9vGv3jgMQZuew",
+    "isNew": true
+  },
+  {
+    "date": "2026-01-17",
+    "category": "NEWS",
+    "text": "This site has been redesigned."
+  },
+  {
+    "date": "2025-09-12",
+    "category": "CONFERENCE",
+    "text": "Attended ASJ 2025 Autumn.(Poster:3-Q-35)",
+    "url": "https://acoustics.jp/cms/wp_asj/wp-content/uploads/009_2025autumn_program.pdf"
+  },
+  {
+    "date": "2025-08-31",
+    "category": "RELEASE",
+    "text": "Sheet Music Video 'Iteration' released.",
+    "url": "https://www.youtube.com/watch?v=GnCypStCY-A"
+  },
+  {
+    "date": "2025-07-06",
+    "category": "NEWS",
+    "text": "This site has been launched."
+  }
+]

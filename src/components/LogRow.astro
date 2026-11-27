@@ -1,0 +1,44 @@
+---
+import type { LogItem } from '../lib/content';
+
+interface Props {
+  item: LogItem;
+}
+
+const CATEGORY_COLOR_CLASS: Record<LogItem['category'], string> = {
+  RELEASE: 'text-[#e5c07b]',
+  NEWS: 'text-[#98c379]',
+  CONFERENCE: 'text-[#c678dd]',
+  PAPER: 'text-[#61afef]',
+};
+
+const { item } = Astro.props;
+const categoryClass = CATEGORY_COLOR_CLASS[item.category];
+const bodyClass =
+  'text-gray-300 w-full md:flex-1 pl-6 md:pl-0 mt-1 md:mt-0 group-hover:text-white transition-colors';
+---
+
+<div class="flex group hover:bg-[#111] transition-colors log-row">
+  <div class="w-10 md:w-12 text-gray-600 text-right pr-3 py-1 select-none flex-none border-r border-[#333] leading-relaxed log-number"></div>
+  <div class="flex-1 py-1 px-4 flex flex-col md:flex-row md:items-baseline md:gap-0 leading-relaxed">
+    <div class="flex items-center gap-3 md:gap-0 shrink-0">
+      <span class="text-gray-600 select-none md:w-6">&gt;</span>
+      <span class="text-[#56b6c2] md:w-28">{item.date}</span>
+      <div class="md:w-24">
+        {item.isNew && (
+          <span class="text-green-400 font-bold tracking-tighter text-xs select-none shadow-[0_0_10px_rgba(74,222,128,0.3)]">
+            /* NEW */
+          </span>
+        )}
+      </div>
+      <span class={`${categoryClass} font-bold md:w-32`}>[{item.category}]</span>
+    </div>
+    {item.url ? (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class={bodyClass}>
+        {item.text}
+      </a>
+    ) : (
+      <div class={bodyClass}>{item.text}</div>
+    )}
+  </div>
+</div>

@@ -1,0 +1,174 @@
+---
+import type { ArchiveItem } from '../lib/content';
+
+interface Props {
+  item: ArchiveItem;
+}
+
+const { item } = Astro.props;
+const titleLines = item.title.split('\n');
+const spanClass = item.wide ? 'md:col-span-2' : '';
+---
+
+{item.category === 'works' && (
+  <article
+    class={`work-item ${spanClass} group relative bg-[#0a0a0a] overflow-hidden border border-[#222] hover:border-gray-500 transition-colors`.trim()}
+    data-category="works"
+  >
+    <div class="absolute -right-4 -top-8 text-[120px] font-mono text-[#111] font-thin pointer-events-none select-none">
+      {'}'}
+    </div>
+    <div class="p-6 h-full flex flex-col justify-between relative z-10">
+      <div>
+        <div class="font-mono text-[10px] text-gray-500 mb-4 tracking-wider">
+          &gt; root@works:~# <span class="inline-block w-1.5 h-3 bg-gray-500 animate-pulse align-middle ml-1"></span>
+        </div>
+        <h3 class="font-mono text-lg text-white mb-2 group-hover:underline decoration-1 underline-offset-4 tracking-wide">
+          {titleLines.map((line, idx) => (
+            <>
+              {idx > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </h3>
+        {item.subtitle && <p class="text-[11px] text-gray-400 font-mono">{item.subtitle}</p>}
+      </div>
+      <div class="flex justify-between items-end mt-8">
+        <span class="text-[10px] text-[#444] font-mono">{item.meta ?? ''}</span>
+        {item.url && (
+          <span class="text-[10px] text-white font-mono group-hover:translate-x-2 transition-transform duration-300">
+            {item.linkLabel ?? 'GITHUB ->'}
+          </span>
+        )}
+      </div>
+    </div>
+    {item.url && (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-20">
+        <span class="sr-only">{item.title}</span>
+      </a>
+    )}
+  </article>
+)}
+
+{item.category === 'talk' && (
+  <article
+    class={`work-item ${spanClass} group relative bg-[#080808] overflow-hidden`.trim()}
+    data-category="talk"
+  >
+    <div class="absolute inset-0 flex items-center justify-center p-8 pointer-events-none">
+      <h3 class="font-serif text-xl text-center leading-relaxed text-white mb-2 group-hover:underline decoration-1 underline-offset-4 tracking-wide">
+        {titleLines.map((line, idx) => (
+          <>
+            {idx > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h3>
+    </div>
+    {item.meta && (
+      <div class="absolute bottom-4 left-4 font-mono text-[10px] text-white border border-white px-1 pointer-events-none">
+        {item.meta}
+      </div>
+    )}
+    {item.url && (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-20">
+        <span class="sr-only">{item.title}</span>
+      </a>
+    )}
+  </article>
+)}
+
+{item.category === 'music' && (
+  <article
+    class={`work-item ${spanClass} group relative bg-[#0a0a0a] overflow-hidden`.trim()}
+    data-category="music"
+  >
+    {item.thumbnail ? (
+      <img
+        src={item.thumbnail}
+        alt={item.title}
+        class="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500"
+      />
+    ) : (
+      <div class="absolute inset-0 flex flex-col items-center justify-center opacity-40 group-hover:opacity-80 transition-opacity pointer-events-none">
+        <div class="flex gap-1 items-end h-16">
+          <div class="w-2 bg-white animate-[bounce_1s_infinite] h-[40%]"></div>
+          <div class="w-2 bg-white animate-[bounce_1.2s_infinite] h-[80%]"></div>
+          <div class="w-2 bg-white animate-[bounce_0.8s_infinite] h-[60%]"></div>
+        </div>
+      </div>
+    )}
+    <div class="absolute bottom-4 left-4 pointer-events-none z-10">
+      <h3 class="font-bold text-lg text-white">{item.title}</h3>
+      {item.subtitle && <div class="text-[10px] text-gray-500 font-mono">{item.subtitle}</div>}
+    </div>
+    {item.url && (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-20">
+        <span class="sr-only">{item.title}</span>
+      </a>
+    )}
+  </article>
+)}
+
+{item.category === 'video' && (
+  <article
+    class={`work-item ${spanClass} group relative bg-[#000] overflow-hidden`.trim()}
+    data-category="video"
+  >
+    <div class="absolute inset-0 flex flex-col items-center justify-center opacity-40 group-hover:opacity-80 transition-opacity pointer-events-none">
+      {item.thumbnail ? (
+        <img src={item.thumbnail} alt={item.title} class="w-full h-full object-cover" />
+      ) : (
+        <div class="flex gap-1 items-end h-16">
+          <div class="w-0.5 bg-white animate-[bounce_1s_infinite] h-[40%]"></div>
+          <div class="w-0.5 bg-white animate-[bounce_1.2s_infinite] h-[80%]"></div>
+          <div class="w-0.5 bg-white animate-[bounce_0.8s_infinite] h-[60%]"></div>
+        </div>
+      )}
+    </div>
+    <div class="absolute bottom-4 left-4 pointer-events-none z-10">
+      <h3 class="font-bold text-base">{item.title}</h3>
+      {item.subtitle && <div class="text-[10px] text-gray-500 font-mono">{item.subtitle}</div>}
+    </div>
+    {item.url && (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-20">
+        <span class="sr-only">{item.title}</span>
+      </a>
+    )}
+  </article>
+)}
+
+{item.category === 'paper' && (
+  <article
+    class={`work-item ${spanClass} group relative bg-[#050505] overflow-hidden`.trim()}
+    data-category="paper"
+  >
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
+    <div class="absolute bottom-0 left-0 p-8 w-full z-10 pointer-events-none">
+      {item.meta && (
+        <div class="font-mono text-white text-[10px] mb-2 border border-white inline-block px-1">
+          {item.meta}
+        </div>
+      )}
+      <h3 class="font-serif font-bold text-2xl text-gray-200 group-hover:text-white transition-colors">
+        {titleLines.map((line, idx) => (
+          <>
+            {idx > 0 && <br />}
+            {line}
+          </>
+        ))}
+      </h3>
+      {item.subtitle && <p class="font-mono text-[10px] text-gray-500 mt-1">{item.subtitle}</p>}
+    </div>
+    <div class="absolute top-4 right-4 text-gray-700 group-hover:text-white transition-colors pointer-events-none">
+      <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z" />
+      </svg>
+    </div>
+    {item.url && (
+      <a href={item.url} target="_blank" rel="noopener noreferrer" class="absolute inset-0 z-20">
+        <span class="sr-only">{item.title}</span>
+      </a>
+    )}
+  </article>
+)}

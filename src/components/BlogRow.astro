@@ -1,0 +1,25 @@
+---
+import { formatDotDate, type BlogItem } from '../lib/content';
+
+interface Props {
+  item: BlogItem;
+}
+
+const { item } = Astro.props;
+---
+
+<a
+  href={item.url}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="group flex flex-col md:flex-row md:items-center py-6 border-b border-[#222] hover:bg-[#0a0a0a] transition-colors"
+>
+  <div class="md:w-32 text-gray-500 text-xs mb-2 md:mb-0 group-hover:text-white transition-colors">
+    {formatDotDate(item.date)}
+  </div>
+  <div class="hidden md:block w-[1px] h-8 bg-[#00FF41] mr-8 opacity-50 group-hover:opacity-100 transition-opacity"></div>
+  <div class="flex-1 font-serif font-bold text-base md:text-lg text-gray-300 group-hover:text-white transition-colors">
+    {item.title}
+  </div>
+  <div class="text-gray-600 group-hover:text-white transition-colors ml-4">→</div>
+</a>

@@ -1,0 +1,44 @@
+[
+  {
+    "category": "works",
+    "title": "ZipPeeker",
+    "subtitle": "Python / Application",
+    "meta": "2026.4.5",
+    "url": "https://github.com/domewo/ZipPeeker/releases/tag/v1.0.0",
+    "linkLabel": "GITHUB ->"
+  },
+  {
+    "category": "talk",
+    "title": "「日本語文章の疑問形が\n遅延聴覚フィードバック条件下での\n発話に与える影響」",
+    "meta": "ASJ 2025 Autumn",
+    "url": "https://jglobal.jst.go.jp/detail?JGLOBAL_ID=202502217459907737",
+    "wide": true
+  },
+  {
+    "category": "music",
+    "title": "Iteration",
+    "subtitle": "Kazuto Fukudome / ORIGINAL",
+    "url": "https://soundcloud.com/domewo/iteration"
+  },
+  {
+    "category": "video",
+    "title": "Iteration",
+    "subtitle": "Kazuto Fukudome / ORIGINAL",
+    "url": "https://youtu.be/GnCypStCY-A?si=9PLpyFviEp66tE3i",
+    "thumbnail": "https://img.youtube.com/vi/GnCypStCY-A/hqdefault.jpg"
+  },
+  {
+    "category": "video",
+    "title": "La Campanella",
+    "subtitle": "Franz Liszt / COVER",
+    "url": "https://youtu.be/J8ShePbXK0A?si=046vzaChScxa2sBg",
+    "thumbnail": "https://img.youtube.com/vi/J8ShePbXK0A/hqdefault.jpg"
+  },
+  {
+    "category": "video",
+    "title": "Merry Christmas Mr Lawrence",
+    "subtitle": "Ryuichi Sakamoto / COVER",
+    "url": "https://youtu.be/LwhhioOTLJg?si=vlIfGjuDcRdBN0YL",
+    "thumbnail": "https://img.youtube.com/vi/LwhhioOTLJg/hqdefault.jpg"
+  }
+]
