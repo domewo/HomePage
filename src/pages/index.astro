@@ -12,6 +12,8 @@ import {
   getSocialLinks,
 } from "../lib/content";
 
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 const [logs, archives, blogs, socialLinks] = await Promise.all([
   getLogs(),
   getArchives(),
@@ -35,8 +37,8 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
-    <link rel="icon" type="image/png" href="/site/favicon.png" />
-    <link rel="apple-touch-icon" href="/site/favicon.png" />
+    <link rel="icon" type="image/png" href={`${baseUrl}/favicon.png`} />
+    <link rel="apple-touch-icon" href={`${baseUrl}/favicon.png`} />
 
     <style>
       /* カスタムスクロールバー */
@@ -310,7 +312,7 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
           <div class="relative h-full border border-[#080808] bg-[#080808] overflow-hidden flex items-center justify-center min-h-[400px]">
             <div class="absolute inset-0 flex justify-center items-center opacity-10 pointer-events-none select-none"></div>
             <img
-              src="/site/domewologo2.jpeg"
+              src={`${baseUrl}/domewologo2.jpeg`}
               alt="Profile Background"
               class="absolute inset-0 w-full h-full object-cover opacity-100 group-hover:opacity-100 transition-opacity duration-500"
             />
