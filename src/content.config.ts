@@ -35,7 +35,7 @@ const logs = defineCollection({
   loader: file('src/data/logs.json', { parser: parseJsonArray }),
   schema: z.object({
     date: isoDateSchema,
-    category: z.enum(['RELEASE', 'NEWS', 'CONFERENCE', 'PAPER']),
+    category: z.enum(['RELEASE', 'NEWS', 'CONFERENCE', 'POST', 'PAPER']),
     text: z.string().min(1),
     url: z.string().url().optional(),
     isNew: z.boolean().default(false),

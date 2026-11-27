@@ -1,21 +1,22 @@
 ---
-import type { LogItem } from '../lib/content';
+import type { LogItem } from "../lib/content";
 
 interface Props {
   item: LogItem;
 }
 
-const CATEGORY_COLOR_CLASS: Record<LogItem['category'], string> = {
-  RELEASE: 'text-[#e5c07b]',
-  NEWS: 'text-[#98c379]',
-  CONFERENCE: 'text-[#c678dd]',
-  PAPER: 'text-[#61afef]',
+const CATEGORY_COLOR_CLASS: Record<LogItem["category"], string> = {
+  RELEASE: "text-[#e5c07b]",
+  NEWS: "text-[#98c379]",
+  CONFERENCE: "text-[#c678dd]",
+  PAPER: "text-[#61afef]",
+  POST: "text-[#6495ed]",
 };
 
 const { item } = Astro.props;
 const categoryClass = CATEGORY_COLOR_CLASS[item.category];
 const bodyClass =
-  'text-gray-300 w-full md:flex-1 pl-6 md:pl-0 mt-1 md:mt-0 group-hover:text-white transition-colors';
+  "text-gray-300 w-full md:flex-1 pl-6 md:pl-0 mt-1 md:mt-0 group-hover:text-white transition-colors";
 ---
 
 <div class="flex group hover:bg-[#111] transition-colors log-row">
@@ -31,10 +32,17 @@ const bodyClass =
           </span>
         )}
       </div>
-      <span class={`${categoryClass} font-bold md:w-32`}>[{item.category}]</span>
+      <span class={`${categoryClass} font-bold md:w-32`}>
+        [{item.category}]
+      </span>
     </div>
     {item.url ? (
-      <a href={item.url} target="_blank" rel="noopener noreferrer" class={bodyClass}>
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={bodyClass}
+      >
         {item.text}
       </a>
     ) : (

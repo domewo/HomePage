@@ -1,5 +1,12 @@
 [
   {
+    "category": "video",
+    "title": "Lostalgie",
+    "subtitle": "DOMEWO / COVER",
+    "url": "https://www.youtube.com/watch?v=clDbRQqtn7w",
+    "thumbnail": "https://img.youtube.com/vi/clDbRQqtn7w/hqdefault.jpg"
+  },
+  {
     "category": "works",
     "title": "ZipPeeker",
     "subtitle": "Python / Application",

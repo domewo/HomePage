@@ -1,8 +1,8 @@
 ---
 // src/pages/index.astro
-import ArchiveCard from '../components/ArchiveCard.astro';
-import BlogRow from '../components/BlogRow.astro';
-import LogRow from '../components/LogRow.astro';
+import ArchiveCard from "../components/ArchiveCard.astro";
+import BlogRow from "../components/BlogRow.astro";
+import LogRow from "../components/LogRow.astro";
 import {
   ARCHIVE_FILTERS,
   getArchives,
@@ -10,7 +10,7 @@ import {
   getLogs,
   getSocialIconClass,
   getSocialLinks,
-} from '../lib/content';
+} from "../lib/content";
 
 const [logs, archives, blogs, socialLinks] = await Promise.all([
   getLogs(),
@@ -40,12 +40,22 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
 
     <style>
       /* カスタムスクロールバー */
-      ::-webkit-scrollbar { width: 6px; }
-      ::-webkit-scrollbar-track { background: #050505; }
-      ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050505;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
 
       /* ベース設定 */
-      body { background-color: #050505; color: #EEEEEE; }
+      body {
+        background-color: #050505;
+        color: #eeeeee;
+      }
 
       /* スクロール出現アニメーション */
       .reveal {
@@ -59,7 +69,9 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
       }
 
       /* 縦書き設定 */
-      .vertical-rl { writing-mode: vertical-rl; }
+      .vertical-rl {
+        writing-mode: vertical-rl;
+      }
 
       /* 背景ノイズ */
       .noise-bg {
@@ -67,8 +79,15 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
       }
 
       /* モバイルメニューのアニメーション */
-      .mobile-menu-enter { opacity: 0; pointer-events: none; }
-      .mobile-menu-enter-active { opacity: 1; pointer-events: auto; transition: opacity 0.3s ease; }
+      .mobile-menu-enter {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mobile-menu-enter-active {
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 0.3s ease;
+      }
 
       /* LOG行番号の自動採番設定 */
       .log-container {
@@ -86,44 +105,133 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
   <body class="font-sans antialiased selection:bg-white selection:text-black overflow-x-hidden md:pl-0">
     <div class="fixed inset-0 pointer-events-none z-50 mix-blend-overlay noise-bg opacity-30"></div>
 
-    <button id="mobile-toggle" class="fixed top-6 right-6 z-[200] md:hidden flex flex-col gap-1.5 p-2 mix-blend-difference">
+    <button
+      id="mobile-toggle"
+      class="fixed top-6 right-6 z-[200] md:hidden flex flex-col gap-1.5 p-2 mix-blend-difference"
+    >
       <span class="w-8 h-0.5 bg-white transition-transform duration-300 origin-center"></span>
       <span class="w-8 h-0.5 bg-white transition-transform duration-300 origin-center"></span>
     </button>
 
-    <div id="mobile-menu" class="fixed inset-0 bg-[#0a0a0a] z-[150] flex flex-col justify-center items-center mobile-menu-enter">
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 bg-[#0a0a0a] z-[150] flex flex-col justify-center items-center mobile-menu-enter"
+    >
       <nav class="flex flex-col gap-8 text-center font-serif text-2xl font-bold mb-12">
-        <a href="#hero" class="mobile-link text-gray-500 hover:text-white transition-colors">TOP</a>
-        <a href="#log" class="mobile-link text-gray-500 hover:text-white transition-colors">LOG</a>
-        <a href="#profile" class="mobile-link text-gray-500 hover:text-white transition-colors">PROFILE</a>
-        <a href="#archives" class="mobile-link text-gray-500 hover:text-white transition-colors">WORKS</a>
-        <a href="#diary" class="mobile-link text-gray-500 hover:text-white transition-colors">BLOG</a>
-        <a href="#signal" class="mobile-link text-gray-500 hover:text-white transition-colors">SIGNAL</a>
+        <a
+          href="#hero"
+          class="mobile-link text-gray-500 hover:text-white transition-colors"
+        >
+          TOP
+        </a>
+        <a
+          href="#log"
+          class="mobile-link text-gray-500 hover:text-white transition-colors"
+        >
+          LOG
+        </a>
+        <a
+          href="#profile"
+          class="mobile-link text-gray-500 hover:text-white transition-colors"
+        >
+          PROFILE
+        </a>
+        <a
+          href="#archives"
+          class="mobile-link text-gray-500 hover:text-white transition-colors"
+        >
+          WORKS
+        </a>
+        <a
+          href="#diary"
+          class="mobile-link text-gray-500 hover:text-white transition-colors"
+        >
+          BLOG
+        </a>
+        <a
+          href="#signal"
+          class="mobile-link text-gray-500 hover:text-white transition-colors"
+        >
+          SIGNAL
+        </a>
       </nav>
 
       <div class="flex gap-8 border-t border-[#333] pt-8">
         {socialLinks.map((url) => (
-          <a href={url} target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white hover:scale-110 transition-all duration-300">
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-white hover:scale-110 transition-all duration-300"
+          >
             <i class={`${getSocialIconClass(url)} text-xl`}></i>
           </a>
         ))}
       </div>
     </div>
 
-    <nav id="side-nav" class="hidden md:flex fixed top-0 left-0 h-full w-20 z-[100] flex-col justify-center items-center bg-[#111] border-r border-gray-700 transition-transform duration-500 -translate-x-full shadow-[5px_0_30px_rgba(0,0,0,0.5)]">
+    <nav
+      id="side-nav"
+      class="hidden md:flex fixed top-0 left-0 h-full w-20 z-[100] flex-col justify-center items-center bg-[#111] border-r border-gray-700 transition-transform duration-500 -translate-x-full shadow-[5px_0_30px_rgba(0,0,0,0.5)]"
+    >
       <div class="mb-8 text-gray-500">
-        <svg id="nav-gear" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        <svg
+          id="nav-gear"
+          class="w-6 h-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+          />
         </svg>
       </div>
       <div class="flex flex-col gap-6 font-sans text-sm tracking-widest text-gray-400 font-bold">
-        <a href="#hero" class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200">TOP</a>
-        <a href="#log" class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200">LOG</a>
-        <a href="#profile" class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200">PROFILE</a>
-        <a href="#archives" class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200">WORKS</a>
-        <a href="#diary" class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200">BLOG</a>
-        <a href="#signal" class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200">SIGNAL</a>
+        <a
+          href="#hero"
+          class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200"
+        >
+          TOP
+        </a>
+        <a
+          href="#log"
+          class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200"
+        >
+          LOG
+        </a>
+        <a
+          href="#profile"
+          class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200"
+        >
+          PROFILE
+        </a>
+        <a
+          href="#archives"
+          class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200"
+        >
+          WORKS
+        </a>
+        <a
+          href="#diary"
+          class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200"
+        >
+          BLOG
+        </a>
+        <a
+          href="#signal"
+          class="hover:text-white transition-colors vertical-rl rotate-180 py-2 hover:scale-110 duration-200"
+        >
+          SIGNAL
+        </a>
       </div>
     </nav>
 
@@ -131,7 +239,12 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
       <div class="h-24 w-[1px] bg-gray-800 mb-6"></div>
       <div class="flex flex-col gap-6">
         {socialLinks.map((url) => (
-          <a href={url} target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-white hover:scale-110 transition-all duration-300">
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gray-400 hover:text-white hover:scale-110 transition-all duration-300"
+          >
             <i class={`${getSocialIconClass(url)} text-xl`}></i>
           </a>
         ))}
@@ -140,25 +253,34 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
     </aside>
 
     <main class="max-w-6xl mx-auto px-6 py-24 relative z-10">
-      <section id="hero" class="min-h-[60vh] flex flex-col justify-center mb-20 pl-4 md:pl-20">
+      <section
+        id="hero"
+        class="min-h-[60vh] flex flex-col justify-center mb-20 pl-4 md:pl-20"
+      >
         <div class="reveal active flex flex-col md:flex-row items-center gap-12 md:gap-24">
           <div>
             <h1 class="text-6xl md:text-8xl font-bold tracking-widest leading-none mb-6 font-serif">
-              DOMEWO<br />
+              DOMEWO
+              <br />
             </h1>
             <p class="text-gray-500 font-mono text-xs tracking-[0.2em] border-l border-white pl-4 ml-1">
-              MUSIC CREATOR / AUDIO &amp; EEG RESEARCH BEGINNER (Kazuto Fukudome)
+              MUSIC CREATOR / AUDIO &amp; EEG RESEARCH BEGINNER (Kazuto
+              Fukudome)
             </p>
           </div>
         </div>
       </section>
 
       <section id="log" class="mb-56 reveal md:pl-20">
-        <h2 class="text-3xl font-bold font-serif mb-8 tracking-wider border-b border-[#333] pb-4 inline-block">LOG</h2>
+        <h2 class="text-3xl font-bold font-serif mb-8 tracking-wider border-b border-[#333] pb-4 inline-block">
+          LOG
+        </h2>
 
         <div class="bg-[#0a0a0a] border border-[#333] font-mono text-sm md:text-base relative shadow-2xl">
           <div class="flex flex-col py-2 max-h-[300px] overflow-y-auto log-container">
-            {logs.map((item) => <LogRow item={item} />)}
+            {logs.map((item) => (
+              <LogRow item={item} />
+            ))}
 
             <div class="flex text-gray-600">
               <div class="w-10 md:w-12 text-gray-800 text-right pr-3 py-1 select-none flex-none border-r border-[#333] leading-relaxed log-number"></div>
@@ -180,12 +302,18 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
       </section>
 
       <section id="profile" class="mb-56 reveal md:pl-20">
-        <h2 class="text-3xl font-bold font-serif mb-12 tracking-wider border-b border-[#333] pb-4 inline-block">PROFILE</h2>
+        <h2 class="text-3xl font-bold font-serif mb-12 tracking-wider border-b border-[#333] pb-4 inline-block">
+          PROFILE
+        </h2>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-12 min-h-[500px]">
           <div class="relative h-full border border-[#080808] bg-[#080808] overflow-hidden flex items-center justify-center min-h-[400px]">
             <div class="absolute inset-0 flex justify-center items-center opacity-10 pointer-events-none select-none"></div>
-            <img src="/site/domewologo2.jpeg" alt="Profile Background" class="absolute inset-0 w-full h-full object-cover opacity-100 group-hover:opacity-100 transition-opacity duration-500" />
+            <img
+              src="/site/domewologo2.jpeg"
+              alt="Profile Background"
+              class="absolute inset-0 w-full h-full object-cover opacity-100 group-hover:opacity-100 transition-opacity duration-500"
+            />
           </div>
 
           <div class="flex flex-col justify-center pl-0 md:pl-8">
@@ -194,21 +322,28 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
             </h3>
             <div class="font-mono text-sm text-gray-400 leading-loose space-y-6">
               <p>
-                福留 和杜<br />
-                九州工業大学　工学府　電子システム工学コース<br />
-                水町研究室　修士一年<br />
-                音響・聴覚・音声・脳波の研究初心者<br />
+                福留 和杜
+                <br />
+                九州工業大学　工学府　電子システム工学コース
+                <br />
+                水町研究室　博士前期課程１年
+                <br />
+                音響・音声・聴覚・脳波の研究初心者
+                <br />
               </p>
               <p>
-                「音をどう聴くか」という科学的視座<br />
-                「音をどう作るか」という芸術的視座<br />
-                人間の聴覚メカニズムの解明と、私的な音楽表現の創出<br />
+                「音をどう聴くか」という科学的視座
+                <br />
+                「音をどう作るか」という芸術的視座
+                <br />
+                人間の聴覚メカニズムの解明と、私的な音楽表現の創出
+                <br />
                 二つの領域を横断し、深めることを目指しています。
               </p>
               <div class="pt-6 flex gap-4 text-xs text-white">
                 <span class="border-b border-white pb-1">Python</span>
-                <span class="border-b border-white pb-1">MATLAB</span>
                 <span class="border-b border-white pb-1">LogicPro</span>
+                <span class="border-b border-white pb-1">MuseScore</span>
               </div>
             </div>
           </div>
@@ -223,8 +358,8 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
               <button
                 class={
                   index === 0
-                    ? 'filter-btn text-white border-b border-white pb-1'
-                    : 'filter-btn text-gray-600 hover:text-white transition-colors pb-1'
+                    ? "filter-btn text-white border-b border-white pb-1"
+                    : "filter-btn text-gray-600 hover:text-white transition-colors pb-1"
                 }
                 data-filter={filter.id}
               >
@@ -235,23 +370,34 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
         </div>
 
         <div class="max-h-[600px] overflow-y-auto pr-2">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-1 auto-rows-[280px] bg-[#222] border border-[#222] grid-flow-row-dense" id="works-grid">
-            {archives.map((item) => <ArchiveCard item={item} />)}
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-1 auto-rows-[280px] bg-[#222] border border-[#222] grid-flow-row-dense"
+            id="works-grid"
+          >
+            {archives.map((item) => (
+              <ArchiveCard item={item} />
+            ))}
           </div>
         </div>
       </section>
 
       <div class="flex flex-col gap-32 mb-32 md:pl-20">
         <section id="diary" class="reveal">
-          <h2 class="text-3xl font-bold font-serif mb-8 tracking-wider border-b border-[#333] pb-4 inline-block">BLOG</h2>
+          <h2 class="text-3xl font-bold font-serif mb-8 tracking-wider border-b border-[#333] pb-4 inline-block">
+            BLOG
+          </h2>
 
           <div class="flex flex-col font-mono text-sm border-t border-[#222] max-h-[300px] overflow-y-auto">
-            {blogs.map((item) => <BlogRow item={item} />)}
+            {blogs.map((item) => (
+              <BlogRow item={item} />
+            ))}
           </div>
         </section>
 
         <section id="signal" class="reveal md:pl-0">
-          <h2 class="text-3xl font-bold font-serif mb-8 tracking-wider border-b border-[#333] pb-4 inline-block">SIGNAL</h2>
+          <h2 class="text-3xl font-bold font-serif mb-8 tracking-wider border-b border-[#333] pb-4 inline-block">
+            SIGNAL
+          </h2>
 
           <div class="flex justify-center md:justify-start gap-8">
             {socialLinks.map((url) => (
@@ -275,27 +421,27 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
 
     <script>
       // 1. Side Navigation Logic (Slide-in + Gear Rotation)
-      const hero = document.getElementById('hero');
-      const sideNav = document.getElementById('side-nav');
-      const gear = document.getElementById('nav-gear');
+      const hero = document.getElementById("hero");
+      const sideNav = document.getElementById("side-nav");
+      const gear = document.getElementById("nav-gear");
 
       const heroObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (!sideNav) return;
             if (!entry.isIntersecting) {
-              sideNav.classList.remove('-translate-x-full');
+              sideNav.classList.remove("-translate-x-full");
             } else {
-              sideNav.classList.add('-translate-x-full');
+              sideNav.classList.add("-translate-x-full");
             }
           });
         },
-        { rootMargin: '-50% 0px 0px 0px' },
+        { rootMargin: "-50% 0px 0px 0px" },
       );
 
       if (hero) heroObserver.observe(hero);
 
-      window.addEventListener('scroll', () => {
+      window.addEventListener("scroll", () => {
         if (gear) {
           const rotateVal = window.scrollY / 5;
           gear.style.transform = `rotate(${rotateVal}deg)`;
@@ -303,9 +449,9 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
       });
 
       // 2. Mobile Menu Logic
-      const mobileToggle = document.getElementById('mobile-toggle');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const mobileLinks = document.querySelectorAll('.mobile-link');
+      const mobileToggle = document.getElementById("mobile-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileLinks = document.querySelectorAll(".mobile-link");
       let isMobileMenuOpen = false;
 
       const setMobileMenuState = (open: boolean) => {
@@ -315,22 +461,24 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
         const secondBar = mobileToggle.children[1] as HTMLElement | undefined;
 
         if (open) {
-          mobileMenu.classList.add('mobile-menu-enter-active');
-          if (firstBar) firstBar.style.transform = 'rotate(45deg) translate(5px, 5px)';
-          if (secondBar) secondBar.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+          mobileMenu.classList.add("mobile-menu-enter-active");
+          if (firstBar)
+            firstBar.style.transform = "rotate(45deg) translate(5px, 5px)";
+          if (secondBar)
+            secondBar.style.transform = "rotate(-45deg) translate(5px, -5px)";
         } else {
-          mobileMenu.classList.remove('mobile-menu-enter-active');
-          if (firstBar) firstBar.style.transform = 'none';
-          if (secondBar) secondBar.style.transform = 'none';
+          mobileMenu.classList.remove("mobile-menu-enter-active");
+          if (firstBar) firstBar.style.transform = "none";
+          if (secondBar) secondBar.style.transform = "none";
         }
       };
 
-      mobileToggle?.addEventListener('click', () => {
+      mobileToggle?.addEventListener("click", () => {
         setMobileMenuState(!isMobileMenuOpen);
       });
 
       mobileLinks.forEach((link) => {
-        link.addEventListener('click', () => {
+        link.addEventListener("click", () => {
           setMobileMenuState(false);
         });
       });
@@ -340,32 +488,35 @@ const [logs, archives, blogs, socialLinks] = await Promise.all([
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              entry.target.classList.add('active');
+              entry.target.classList.add("active");
             }
           });
         },
         { threshold: 0.1 },
       );
 
-      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => revealObserver.observe(el));
 
       // 4. Filters
-      const buttons = document.querySelectorAll('.filter-btn');
-      const items = document.querySelectorAll<HTMLElement>('.work-item');
+      const buttons = document.querySelectorAll(".filter-btn");
+      const items = document.querySelectorAll<HTMLElement>(".work-item");
 
       buttons.forEach((btn) => {
-        btn.addEventListener('click', () => {
+        btn.addEventListener("click", () => {
           buttons.forEach((b) => {
-            b.classList.remove('text-white', 'border-b', 'border-white');
-            b.classList.add('text-gray-600');
+            b.classList.remove("text-white", "border-b", "border-white");
+            b.classList.add("text-gray-600");
           });
-          btn.classList.remove('text-gray-600');
-          btn.classList.add('text-white', 'border-b', 'border-white');
+          btn.classList.remove("text-gray-600");
+          btn.classList.add("text-white", "border-b", "border-white");
 
-          const filter = btn.getAttribute('data-filter');
+          const filter = btn.getAttribute("data-filter");
           items.forEach((item) => {
-            const category = item.getAttribute('data-category');
-            item.style.display = filter === 'all' || category === filter ? '' : 'none';
+            const category = item.getAttribute("data-category");
+            item.style.display =
+              filter === "all" || category === filter ? "" : "none";
           });
         });
       });

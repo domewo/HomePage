@@ -1,17 +1,22 @@
 [
   {
+    "date": "2026-08-16",
+    "category": "POST",
+    "text": "Cover video 'Lostalgie' posted.",
+    "url": "https://www.youtube.com/watch?v=clDbRQqtn7w",
+    "isNew": true
+  },
+  {
     "date": "2026-04-05",
     "category": "RELEASE",
     "text": "ZipPeeker(application) released.",
-    "url": "https://github.com/domewo/ZipPeeker/releases/tag/v1.0.0",
-    "isNew": true
+    "url": "https://github.com/domewo/ZipPeeker/releases/tag/v1.0.0"
   },
   {
     "date": "2026-03-25",
     "category": "NEWS",
     "text": "Completed my undergraduate program.",
-    "url": "https://x.com/domew0/status/2036819893249794184?s=46&t=vREbW2nHW9vGv3jgMQZuew",
-    "isNew": true
+    "url": "https://x.com/domew0/status/2036819893249794184?s=46&t=vREbW2nHW9vGv3jgMQZuew"
   },
   {
     "date": "2026-01-17",
